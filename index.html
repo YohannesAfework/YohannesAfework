@@ -4,44 +4,47 @@
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no"/>
     <title>Yohannes Afework · Senior Website Developer</title>
+    <meta name="description" content="Senior Website Developer crafting premium, high-performance web experiences. Expertise in React, Node.js, animations, and UX architecture."/>
+    <meta name="theme-color" content="#1A1A1A"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 
-    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@900&display=swap" rel="stylesheet">
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website"/>
+    <meta property="og:title" content="Yohannes Afework · Senior Website Developer"/>
+    <meta property="og:description" content="Premium, unforgettable web experiences. Let's build the impossible."/>
+    <meta property="og:image" content="favicon.png"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="Yohannes Afework · Senior Website Developer"/>
+    <meta name="twitter:description" content="Premium, unforgettable web experiences. Let's build the impossible."/>
+    <meta name="twitter:image" content="favicon.png"/>
+
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+    <link rel="manifest" href="manifest.webmanifest">
     <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Plausible (privacy-friendly) analytics -->
+    <script defer data-domain="example.com" src="https://plausible.io/js/script.js"></script>
 </head>
-<body>
-    <!-- CUSTOM CURSOR ELEMENT (required by the JS) -->
-    <div id="custom-cursor" class="custom-cursor cursor-arrow" aria-hidden="true">
-        <!-- Inline SVGs use fill="currentColor" so color follows CSS -->
-        <svg id="cursor-arrow" class="cursor-svg cursor-svg--arrow" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M2 2 L18 12 L12 13.5 L11 22 L8 20 L9.5 13.5 L2 2Z" fill="currentColor"/>
-        </svg>
-
-        <svg id="cursor-ibeam" class="cursor-svg cursor-svg--ibeam" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect x="10" y="3" width="4" height="18" fill="currentColor"/>
-            <rect x="6" y="1" width="12" height="2" fill="currentColor"/>
-            <rect x="6" y="21" width="12" height="2" fill="currentColor"/>
-        </svg>
-
-        <svg id="cursor-hand" class="cursor-svg cursor-svg--hand" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <!-- Simple stylized pointing hand (keeps small file size but readable) -->
-            <path d="M6 11c0-1 1-2 2-2h0c.6 0 1 .4 1 1v6l1 1h3c.6 0 1-.4 1-1v-6c0-.6.4-1 1-1h0c1 0 2 1 2 2v2c0 1-1 2-2 2h-7l-2-2v-4z" fill="currentColor"/>
-        </svg>
-        <!-- Ring / outline is pure CSS (no need for an extra element) -->
-    </div>
+<body>     
+    <!-- Skip to content for accessibility -->
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="main-header">
         <div class="header-content">
             <div class="about-logo">
-                <img src="logo.png" alt="YA Logo" class="site-logo">
+                <img src="logo.png" alt="YA Logo" class="site-logo" loading="eager" decoding="async">
             </div>
-            <nav class="header-nav">
+            <nav class="header-nav" id="site-nav" aria-label="Primary">
                 <a href="#work" class="nav-link">Work</a>
                 <a href="#skills" class="nav-link">Expertise</a>
                 <a href="#about" class="nav-link">About</a>
-                <a href="#final-connect-btn" class="nav-link connect-header-link">Connect</a>
+                <a href="#contact" class="nav-link connect-header-link">Connect</a>
             </nav>
+            <button class="hamburger" id="nav-toggle" aria-label="Toggle navigation" aria-controls="site-nav" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
            <div id="dark-mode-toggle" class="toggle-btn" aria-label="Toggle Dark/Light Mode">
   <label class="theme-switch">
     <input type="checkbox" id="theme-toggle-checkbox" />
@@ -52,8 +55,14 @@
         </div>
     </header>
 
-    <main>
+    <main id="main">
         <section class="hero-section">
+            <div class="hero-bg" aria-hidden="true">
+                <canvas id="hero-webgl" aria-hidden="true"></canvas>
+                <span class="bg-orb orb-a" data-depth="0.04"></span>
+                <span class="bg-orb orb-b" data-depth="0.08"></span>
+                <span class="bg-grid"></span>
+            </div>
             <div class="hero-text-container">
                 <h1 class="hero-heading">
                     YOHANNES<br>AFEWORK
@@ -61,6 +70,16 @@
                 <p class="hero-subtext" data-scroll-animation="fade-in-up">
                     Senior Website Developer & Digital Architect. <span class="accent-text">Crafting impossible, premium web experiences.</span>
                 </p>
+                <div class="hero-cta" data-scroll-animation="fade-in-up" data-delay="100">
+                    <button class="squishy squishy-candy" id="final-connect-btn" data-email="jhonafework1s@gmail.com">
+                        <i data-lucide="mail"></i>
+                        Start a Project
+                    </button>
+                    <a href="#work" class="btn-ghost" aria-label="View selected works">
+                        <i data-lucide="arrow-right"></i>
+                        View Work
+                    </a>
+                </div>
             </div>
         </section>
 
@@ -74,7 +93,10 @@
                         <p class="work-description">
                             A high-performance, dark-mode focused interface pushing modern CSS boundaries. Focused on large-scale data visualization and minimal aesthetics.
                         </p>
-                        <a href="https://afeworkasfaw.github.io/Personal-Site/" target="_blank" class="work-link">
+                        <a href="case-study-engineer.html" class="work-link" data-transition>
+                            View Case Study <i data-lucide="arrow-right"></i>
+                        </a>
+                        <a href="https://afeworkasfaw.github.io/Personal-Site/" target="_blank" rel="noopener noreferrer" class="work-link" style="margin-left:16px">
                             Launch Project <i data-lucide="arrow-right"></i>
                         </a>
                     </div>
@@ -89,7 +111,10 @@
                         <p class="work-description">
                             An exploration of negative space and clean typography, proving that maximalist complexity can be hidden under a minimalist shell.
                         </p>
-                        <a href="https://zerbetious-a11y.github.io/HopeReplica/" target="_blank" class="work-link">
+                        <a href="case-study-hope.html" class="work-link" data-transition>
+                            View Case Study <i data-lucide="arrow-right"></i>
+                        </a>
+                        <a href="https://zerbetious-a11y.github.io/HopeReplica/" target="_blank" rel="noopener noreferrer" class="work-link" style="margin-left:16px">
                             Launch Project <i data-lucide="arrow-right"></i>
                         </a>
                     </div>
@@ -104,6 +129,62 @@
                     </p>
                 </div>
             </div>
+        </section>
+
+        <section id="testimonials" class="testimonials-section">
+            <h2 class="section-title">Client Words</h2>
+            <div class="testimonials-grid">
+                <figure class="testimonial-card" data-scroll-animation="fade-in-up">
+                    <blockquote>
+                        “Yohannes delivered a blazing-fast site with world-class polish. Our leads doubled in a month.”
+                    </blockquote>
+                    <figcaption>
+                        <strong>Daniel A.</strong> · Product Lead, FinTech
+                    </figcaption>
+                </figure>
+                <figure class="testimonial-card" data-scroll-animation="fade-in-up" data-delay="100">
+                    <blockquote>
+                        “Rare blend of design sensitivity and engineering depth. Pixel-perfect and production-grade.”
+                    </blockquote>
+                    <figcaption>
+                        <strong>Sara M.</strong> · Creative Director
+                    </figcaption>
+                </figure>
+                <figure class="testimonial-card" data-scroll-animation="fade-in-up" data-delay="200">
+                    <blockquote>
+                        “He anticipates edge cases and ships with performance and a11y baked in.”
+                    </blockquote>
+                    <figcaption>
+                        <strong>Michael K.</strong> · CTO, HealthTech
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <h2 class="section-title">Start a Project</h2>
+            <form id="contact-form" class="contact-form" novalidate data-recipient="jhonafework1s@gmail.com">
+                <div class="form-row">
+                    <label for="name">Name</label>
+                    <input id="name" name="name" type="text" autocomplete="name" required placeholder="Your name"/>
+                </div>
+                <div class="form-row">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"/>
+                </div>
+                <div class="form-row">
+                    <label for="message">Project Brief</label>
+                    <textarea id="message" name="message" rows="5" required placeholder="Goals, timeline, budget (optional)"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="squishy squishy-candy">
+                        <i data-lucide="send"></i>
+                        Send Inquiry
+                    </button>
+                    <p class="form-hint">Direct send with secure fallback. No account required.</p>
+                </div>
+                <p class="form-status" role="status" aria-live="polite"></p>
+            </form>
         </section>
 
         <section id="skills" class="skills-section">
@@ -149,7 +230,7 @@
     <footer class="main-footer">
         <div class="footer-grid">
             <div class="footer-logo-col">
-                <div class="about-logo"><img src="favicon.png" alt="YA Logo" class="site-logo-son"></div>
+                <div class="about-logo"><img src="favicon.png" alt="YA Logo" class="site-logo-son" loading="lazy" decoding="async"></div>
                 <p class="copyright">&copy; 2025 Yohannes Afework. All Rights Reserved.</p>
             </div>
             <div class="footer-nav-col">
@@ -160,12 +241,16 @@
             </div>
             <div class="footer-social-col">
                 <h4>Connect</h4>
-                <a href="https://www.linkedin.com/in/yohannes-afework-b40b4232b/" target="_blank">LinkedIn</a>
-                <a href="https://github.com/YohannesAfework" target="_blank">GitHub</a>
-                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=jhonafework1s@gmail.com" target="_blank" rel="noopener">Email</a>
+                <a href="https://www.linkedin.com/in/yohannes-afework-b40b4232b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/YohannesAfework" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=jhonafework1s@gmail.com" target="_blank" rel="noopener noreferrer">Email</a>
             </div>
         </div>
     </footer>
+
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">
+        ↑
+    </button>
 
     <script src="script.js"></script>
     <script>
@@ -173,5 +258,3 @@
     </script>
 </body>
 </html>
-
-
