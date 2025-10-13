@@ -20,7 +20,7 @@
 
   /* typography */
   --font-heading: 'Rubik', sans-serif;
-  --font-body: 'Pelago', sans-serif;
+  --font-body: 'Inter', 'Pelago', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
 
   /* transitions */
   --transition-speed: 0.6s;
@@ -54,6 +54,13 @@ html[data-theme="dark"] a { color: var(--color-accent-main); }
 
 /* basic reset */
 *{ box-sizing: border-box; margin:0; padding:0; font-family: var(--font-body); }
+
+/* focus styles for accessibility */
+:focus-visible{
+  outline: 3px solid var(--color-accent-main);
+  outline-offset: 2px;
+}
+.using-mouse :focus{ outline: none; }
 
 /* .site-logo{
     border-radius: 50%;
@@ -111,6 +118,28 @@ h1,h2,h3 { font-family: var(--font-heading); font-weight:900; line-height:0.95; 
   padding: 0 5%;
 }
 
+.hero-section .hero-bg{
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(800px 400px at 20% 20%, rgba(180,165,130,0.15), transparent 60%),
+    radial-gradient(600px 300px at 80% 40%, rgba(47,79,79,0.25), transparent 60%),
+    linear-gradient(180deg, rgba(0,0,0,0.00), rgba(0,0,0,0.15));
+  filter: saturate(1.1);
+}
+
+#hero-webgl{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+
+/* layered decorative orbs and grid */
+.bg-orb{ position:absolute; border-radius:50%; filter: blur(30px); opacity:0.6; }
+.orb-a{ width:280px; height:280px; left:5%; top:20%; background: radial-gradient(circle at 30% 30%, rgba(180,165,130,0.55), rgba(180,165,130,0)); }
+.orb-b{ width:380px; height:380px; right:10%; top:35%; background: radial-gradient(circle at 40% 40%, rgba(47,79,79,0.55), rgba(47,79,79,0)); }
+.bg-grid{ position:absolute; inset:0; background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(closest-side, #000 60%, transparent 100%); }
+
+.hero-text-container{ position:relative; z-index:1; }
+.hero-cta{ display:flex; gap:16px; align-items:center; margin-top:28px; flex-wrap:wrap; }
+.btn-ghost{ display:inline-flex; gap:10px; align-items:center; padding:12px 22px; border:1px solid var(--color-accent-main); color: var(--color-accent-main); text-decoration:none; border-radius:999px; transition: background .25s, color .25s; }
+.btn-ghost:hover{ background: var(--color-accent-main); color: var(--color-dark-primary); }
+
 section{ padding: 150px 5%; position: relative; overflow:hidden; }
 
 .hero-heading{ font-size: clamp(5rem, 16vw, 200px); margin-bottom:30px; letter-spacing:-5px; }
@@ -127,6 +156,9 @@ section{ padding: 150px 5%; position: relative; overflow:hidden; }
 .accent-text{ color: var(--color-accent-main); font-weight:600; }
 
 .section-title{ font-size: clamp(3rem, 6vw, 90px); margin-bottom: 80px; letter-spacing:-3px; text-align:center; }
+
+/* anchor offsets: ensure headings don't hide under sticky header */
+:target{ scroll-margin-top: 110px; }
 
 /* ==================================================
    3. HEADER & NAV
@@ -171,6 +203,26 @@ html[data-theme="dark"] .about-logo img{ filter: invert(1); }
   cursor: url('handopen.svg') 8 8, url('handopen.svg') 8 8, pointer;
 }
 
+/* mobile nav */
+.hamburger{ display:none; background:transparent; border:0; width:44px; height:44px; align-items:center; justify-content:center; gap:4px; flex-direction:column; cursor:pointer; }
+.hamburger span{ display:block; width:24px; height:2px; background: currentColor; transition: transform .3s, opacity .3s; }
+.nav-open .hamburger span:nth-child(1){ transform: translateY(6px) rotate(45deg); }
+.nav-open .hamburger span:nth-child(2){ opacity:0; }
+.nav-open .hamburger span:nth-child(3){ transform: translateY(-6px) rotate(-45deg); }
+.main-header.nav-open #site-nav{ display:flex; }
+
+@media (max-width: 860px){
+  .header-nav{ position:absolute; right:5%; top:72px; background: rgba(0,0,0,0.6); backdrop-filter: blur(10px); padding:14px 18px; border:1px solid rgba(255,255,255,0.08); border-radius:12px; flex-direction:column; gap:14px; display:none; }
+  html:not([data-theme="dark"]) .header-nav{ background: rgba(255,255,255,0.9); }
+  .hamburger{ display:flex; }
+}
+
+/* skip link */
+.skip-link{
+  position:absolute; left:-9999px; top:0; padding:8px 12px; background: var(--color-accent-main); color: var(--color-dark-primary); border-radius:6px; z-index:3000;
+}
+.skip-link:focus{ left: 12px; top: 12px; }
+
 /* ==================================================
    4. WORK SECTION
    ================================================== */
@@ -204,6 +256,7 @@ html:not([data-theme="dark"]) .work-item:hover { box-shadow: 20px 20px 0 0 var(-
 .work-title{ font-size: clamp(2.5rem, 5vw, 60px); margin-bottom:20px; }
 .work-description{ font-size:1.2rem; max-width:80%; color:var(--color-dark-text); margin-bottom:40px; }
 html[data-theme="dark"] .work-description{ color:var(--color-dark-text); }
+html:not([data-theme="dark"]) .work-description{ color:#3a3a3a; }
 
 .work-link{ display:inline-flex; align-items:center; gap:10px; font-size:1.5rem; font-weight:600; text-decoration:none; color:var(--color-accent-main); transition: letter-spacing .3s; }
 .work-link:hover{ letter-spacing:2px; }
@@ -244,6 +297,16 @@ html[data-theme="dark"] .skill-card{ background: var(--color-dark-secondary); bo
 
 /* CTA heading */
 .cta-heading{ font-size: clamp(2rem, 4vw, 60px); margin-bottom:30px; color: var(--color-accent-main); }
+
+/* Testimonials */
+.testimonials-section{ padding-top: 60px; }
+.testimonials-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; max-width:1100px; margin: 0 auto; }
+.testimonial-card{ border:1px solid var(--color-dark-text); padding:28px; background: rgba(255,255,255,0.02); box-shadow: 4px 4px 0 var(--color-accent-main); transition: transform .3s, box-shadow .3s; }
+html[data-theme="dark"] .testimonial-card{ background: var(--color-dark-secondary); border:none; }
+.testimonial-card:hover{ transform: translateY(-6px); box-shadow: 10px 10px 0 var(--color-accent-main); }
+.testimonial-card blockquote{ font-size:1.1rem; line-height:1.6; color: var(--color-light-bg); }
+html:not([data-theme="dark"]) .testimonial-card blockquote{ color: var(--color-light-text); }
+.testimonial-card figcaption{ margin-top: 14px; color: var(--color-dark-text); font-size: 0.95rem; }
 
 /* ==================================================
    7. SQUISHY BUTTON (Connect)
@@ -379,8 +442,28 @@ html[data-theme="dark"] .connect-header-link::before {
 }
 .site-logo-son{
   border-radius: 50%;
-
 }
+
+
 /* ==================================================
-   LOADING SCREEN STYLES
-   ================================================== */
+   PARTICLE BACKGROUND STYLES
+*/
+
+/* CONTACT FORM */
+.contact-section{ padding-top: 60px; }
+.contact-form{ max-width: 800px; margin: 0 auto; display: grid; gap: 18px; }
+.contact-form .form-row{ display:flex; flex-direction:column; gap:8px; }
+.contact-form label{ font-weight:600; }
+.contact-form input, .contact-form textarea{
+  background: transparent; border:1px solid var(--color-dark-text); color: inherit; padding: 14px 16px; border-radius: 10px;
+}
+.contact-form input:focus-visible, .contact-form textarea:focus-visible{ outline: 3px solid var(--color-accent-main); outline-offset: 2px; }
+.contact-form .form-actions{ display:flex; align-items:center; gap:16px; flex-wrap: wrap; }
+.contact-form .form-hint{ color: var(--color-dark-text); font-size: 0.95rem; }
+.form-status{ margin-top:8px; min-height: 1.2em; }
+
+/* BACK TO TOP */
+.back-to-top{ position: fixed; right: 16px; bottom: 16px; width: 44px; height: 44px; border-radius: 50%; border:1px solid var(--color-accent-main); background: rgba(0,0,0,0.2); color: var(--color-accent-main); display: grid; place-items: center; opacity:0; pointer-events:none; transition: opacity .25s; z-index: 3000; }
+html:not([data-theme="dark"]) .back-to-top{ background: rgba(255,255,255,0.8); }
+.back-to-top.visible{ opacity:1; pointer-events:auto; }
+ 
